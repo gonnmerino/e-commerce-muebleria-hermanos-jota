@@ -12,10 +12,9 @@ const productSchema = new Schema(
       required: [true, "The price is required"],
       min: [0, "The price cannot be negative"],
     },
-    category: {
-      type: String,
-      required: [true, "The category is required"],
-      trim: true,
+    categoryId: {
+      type: Schema.Types.ObjectId,
+      ref: "Category",
     },
     featured: {
       type: Boolean,
@@ -23,7 +22,6 @@ const productSchema = new Schema(
     },
     image: {
       type: String,
-      required: [true, "The image is required"],
     },
     description: {
       type: String,
@@ -51,7 +49,5 @@ const productSchema = new Schema(
   },
   { timestamps: true },
 );
-
-productSchema.index({ category: 1 });
 
 module.exports = model("Product", productSchema);
