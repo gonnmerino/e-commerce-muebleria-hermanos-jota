@@ -39,13 +39,13 @@ export default function ProductDetail({ onAddToCart }) {
 
       <div className="product-detail-content">
         <div className="product-detail-img">
-          <img src={product.image} alt={product.name} />
+          <img src={product.imagenUrl} alt={product.nombre} />
         </div>
         <div className="product-detail-info">
-          <span className="product-category">{product.category}</span>
-          <h2>{product.name}</h2>
-          <p className="product-price">{formatPrice(product.price)}</p>
-          <p className="product-description">{product.description}</p>
+          <span className="product-category">{product.categoriaId?.nombre}</span>
+          <h2>{product.nombre}</h2>
+          <p className="product-price">{formatPrice(product.precio)}</p>
+          <p className="product-description">{product.descripcion}</p>
           <button className="btn-primary" onClick={() => onAddToCart(product)}>
             Agregar al carrito
           </button>

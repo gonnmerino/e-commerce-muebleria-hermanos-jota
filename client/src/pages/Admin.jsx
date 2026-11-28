@@ -31,9 +31,9 @@ export default function Admin() {
       {products.map((product) => (
         <div key={product._id} className="cart-item">
           <div className="cart-item-info">
-            <h4>{product.name}</h4>
+            <h4>{product.nombre}</h4>
             <span className="product-category">
-              {formatPrice(product.price)}
+              {formatPrice(product.precio)}
             </span>
           </div>
           <Link

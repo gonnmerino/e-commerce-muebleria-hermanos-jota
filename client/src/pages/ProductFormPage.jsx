@@ -8,11 +8,11 @@ import {
 } from '../services/api';
 
 const INITIAL_STATE = {
-  name: '',
-  price: '',
-  category: '',
-  image: '',
-  description: '',
+  nombre: '',
+  precio: '',
+  categoriaId: '',
+  imagenUrl: '',
+  descripcion: '',
   stock: 0,
 };
 
@@ -26,8 +26,23 @@ export default function ProductFormPage() {
     if (!id) return;
 
     fetchProductById(id)
-      .then(({ name, price, category, image, description = '', stock = 0 }) =>
-        setForm({ name, price, category, image, description, stock }),
+      .then(
+        ({
+          nombre,
+          precio,
+          categoriaId,
+          imagenUrl = '',
+          descripcion = '',
+          stock = 0,
+        }) =>
+          setForm({
+            nombre,
+            precio,
+            categoriaId: categoriaId?._id ?? '',
+            imagenUrl,
+            descripcion,
+            stock,
+          }),
       )
       .catch((err) => setError(err.message));
   }, [id, setForm]);
@@ -51,8 +66,8 @@ export default function ProductFormPage() {
           Nombre
           <input
             type="text"
-            name="name"
-            value={form.name}
+            name="nombre"
+            value={form.nombre}
             onChange={handleChange}
             required
           />
@@ -61,9 +76,9 @@ export default function ProductFormPage() {
           Precio
           <input
             type="number"
-            name="price"
+            name="precio"
             min="0"
-            value={form.price}
+            value={form.precio}
             onChange={handleChange}
             required
           />
@@ -72,8 +87,8 @@ export default function ProductFormPage() {
           Categoría
           <input
             type="text"
-            name="category"
-            value={form.category}
+            name="categoriaId"
+            value={form.categoriaId}
             onChange={handleChange}
             required
           />
@@ -82,8 +97,8 @@ export default function ProductFormPage() {
           Imagen (URL)
           <input
             type="text"
-            name="image"
-            value={form.image}
+            name="imagenUrl"
+            value={form.imagenUrl}
             onChange={handleChange}
             required
           />
@@ -91,9 +106,9 @@ export default function ProductFormPage() {
         <label>
           Descripción
           <textarea
-            name="description"
+            name="descripcion"
             rows="4"
-            value={form.description}
+            value={form.descripcion}
             onChange={handleChange}
           />
         </label>

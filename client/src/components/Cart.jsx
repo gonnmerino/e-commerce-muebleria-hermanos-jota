@@ -14,7 +14,7 @@ export default function Cart({ items, onUpdateQuantity, onRemove }) {
   }
 
   const total = items.reduce(
-    (sum, item) => sum + item.price * item.quantity,
+    (sum, item) => sum + item.precio * item.quantity,
     0,
   );
 
@@ -25,8 +25,8 @@ export default function Cart({ items, onUpdateQuantity, onRemove }) {
       {items.map((item) => (
         <div key={item._id} className="cart-item">
           <div className="cart-item-info">
-            <h4>{item.name}</h4>
-            <span className="product-category">{item.category}</span>
+            <h4>{item.nombre}</h4>
+            <span className="product-category">{item.categoriaId?.nombre}</span>
           </div>
 
           <div className="cart-item-controls">
@@ -44,7 +44,7 @@ export default function Cart({ items, onUpdateQuantity, onRemove }) {
           </div>
 
           <span className="cart-item-subtotal">
-            {formatPrice(item.price * item.quantity)}
+            {formatPrice(item.precio * item.quantity)}
           </span>
           <button className="btn-remove" onClick={() => onRemove(item._id)}>
             ✕

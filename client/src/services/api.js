@@ -4,7 +4,7 @@ async function request(endpoint, options) {
   const res = await fetch(`${API_URL}${endpoint}`, options);
   if (!res.ok) {
     const body = await res.json().catch(() => null);
-    throw new Error(body?.message || `Error ${res.status}`);
+    throw new Error(body?.error || `Error ${res.status}`);
   }
   return res.json();
 }
