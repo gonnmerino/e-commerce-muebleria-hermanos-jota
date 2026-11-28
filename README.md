@@ -95,6 +95,8 @@ Todas las rutas cuelgan de `/api`. Los cuerpos se envían y reciben en JSON (`Co
 
 **Pedido:** `usuarioId`, `items` (`productoId`, `nombre`, `precio`, `cantidad`; nombre y precio son una copia del producto al momento de la compra), `total`, `estado` (`pendiente`, `pagado`, `enviado`, `entregado` o `cancelado`) y `creadoEn` / `actualizadoEn`.
 
+**Colecciones de MongoDB:** `productos`, `categorias`, `usuarios` y `pedidos`.
+
 ### Autenticación
 
 1. `POST /api/usuarios/registro`
@@ -187,12 +189,18 @@ npm run dev
 | `npm start` | Servidor para producción |
 | `npm run seed` | Borra productos y categorías y carga los de `data/products.json` |
 | `npm run admin -- <email>` | Convierte en admin a un usuario ya registrado |
-| `npm run migrate` | Migra una base creada con la versión anterior (campos en inglés) a los campos en español |
+| `npm run migrate` | Migra una base creada con la versión anterior (colecciones y campos en inglés) a colecciones y campos en español |
 | `npm test` | Corre los tests contra la API (ver más abajo) |
 
 ### Base de datos creada con la versión anterior
 
-Si la base ya tenía datos con los nombres de campos en inglés (`name`, `price`, `image`, `role`, etc.), hay que correr una vez `npm run migrate` antes de levantar la API. Renombra los campos de productos, categorías, usuarios y pedidos, convierte el rol `customer` en `cliente` y elimina los índices únicos viejos que impedirían crear categorías nuevas. Es seguro volver a correrlo. Una base nueva no lo necesita.
+Si la base ya tenía datos con colecciones o campos en inglés (`products`, `users`, `name`, `price`, `role`, etc.), hay que correr una vez `npm run migrate` antes de levantar la API. El script:
+
+- renombra las colecciones (`products` → `productos`, `categories` → `categorias`, `users` → `usuarios`, `orders` → `pedidos`) y elimina las que hayan quedado vacías con el nombre nuevo; si alguna ya tiene datos, se detiene sin modificar nada;
+- renombra los campos de cada documento y convierte el rol `customer` en `cliente`;
+- elimina los índices viejos que impedirían crear categorías nuevas.
+
+Es seguro volver a correrlo, y una base nueva no lo necesita. Conviene hacer un backup antes de correrlo en producción.
 
 ### Tests
 

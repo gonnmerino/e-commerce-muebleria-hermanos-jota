@@ -31,6 +31,7 @@ const userSchema = new Schema(
   },
   {
     timestamps: { createdAt: "creadoEn", updatedAt: "actualizadoEn" },
+    collection: "usuarios",
     toJSON: {
       transform: (doc, ret) => {
         delete ret.contrasena;

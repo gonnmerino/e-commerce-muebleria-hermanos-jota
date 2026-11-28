@@ -48,7 +48,7 @@ const productSchema = new Schema(
       min: [0, "El stock no puede ser negativo"],
     },
   },
-  { timestamps: { createdAt: "creadoEn", updatedAt: "actualizadoEn" } },
+  { timestamps: { createdAt: "creadoEn", updatedAt: "actualizadoEn" }, collection: "productos" },
 );
 
 module.exports = model("Product", productSchema);

@@ -31,7 +31,7 @@ async function createUser(rol = 'cliente') {
   if (rol === 'admin') {
     await mongoose.connect(process.env.MONGO_URI);
     await mongoose.connection.db
-      .collection('users')
+      .collection('usuarios')
       .updateOne({ email: credentials.email }, { $set: { rol: 'admin' } });
     await mongoose.disconnect();
   }

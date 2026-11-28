@@ -51,7 +51,7 @@ const orderSchema = new Schema(
       default: "pendiente",
     },
   },
-  { timestamps: { createdAt: "creadoEn", updatedAt: "actualizadoEn" } },
+  { timestamps: { createdAt: "creadoEn", updatedAt: "actualizadoEn" }, collection: "pedidos" },
 );
 
 module.exports = model("Order", orderSchema);

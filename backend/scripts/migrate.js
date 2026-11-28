@@ -2,6 +2,13 @@ const mongoose = require('mongoose');
 
 const TIMESTAMPS = { createdAt: 'creadoEn', updatedAt: 'actualizadoEn' };
 
+const COLLECTION_NAMES = {
+  products: 'productos',
+  categories: 'categorias',
+  users: 'usuarios',
+  orders: 'pedidos',
+};
+
 async function getCollection(db, name) {
   const exists = await db.listCollections({ name }).hasNext();
   return exists ? db.collection(name) : null;
@@ -20,18 +27,45 @@ async function renameFields(collection, label, renames) {
   console.log(`  ${label}: ${result.modifiedCount} documento(s) actualizados`);
 }
 
+async function renameCollections(db) {
+  console.log('colecciones');
+
+  for (const [oldName, newName] of Object.entries(COLLECTION_NAMES)) {
+    const source = await getCollection(db, oldName);
+    const target = await getCollection(db, newName);
+    if (source && target && (await target.countDocuments()) > 0) {
+      throw new Error(
+        `La colección ${newName} ya tiene datos, no se puede renombrar ${oldName}. Revisala a mano en Atlas.`
+      );
+    }
+  }
+
+  for (const [oldName, newName] of Object.entries(COLLECTION_NAMES)) {
+    const source = await getCollection(db, oldName);
+    if (!source) continue;
+    const target = await getCollection(db, newName);
+    if (target) {
+      await target.drop();
+      console.log(`  colección vacía ${newName} eliminada`);
+    }
+    await source.rename(newName);
+    console.log(`  ${oldName} → ${newName}`);
+  }
+}
+
 async function migrateCategories(db) {
-  const categories = await getCollection(db, 'categories');
+  const categories = await getCollection(db, COLLECTION_NAMES.categories);
   if (!categories) return;
-  console.log('categories');
+  console.log('categorias');
   await dropIndex(categories, 'name_1');
   await renameFields(categories, 'campos', { name: 'nombre', ...TIMESTAMPS });
 }
 
 async function migrateProducts(db) {
-  const products = await getCollection(db, 'products');
+  const products = await getCollection(db, COLLECTION_NAMES.products);
   if (!products) return;
-  console.log('products');
+  console.log('productos');
+  await dropIndex(products, 'category_1');
   await renameFields(products, 'campos', {
     name: 'nombre',
     price: 'precio',
@@ -50,18 +84,18 @@ async function migrateProducts(db) {
 }
 
 async function migrateUsers(db) {
-  const users = await getCollection(db, 'users');
+  const users = await getCollection(db, COLLECTION_NAMES.users);
   if (!users) return;
-  console.log('users');
+  console.log('usuarios');
   await renameFields(users, 'campos', { password: 'contrasena', role: 'rol', ...TIMESTAMPS });
   const result = await users.updateMany({ rol: 'customer' }, { $set: { rol: 'cliente' } });
   console.log(`  rol customer → cliente: ${result.modifiedCount} documento(s)`);
 }
 
 async function migrateOrders(db) {
-  const orders = await getCollection(db, 'orders');
+  const orders = await getCollection(db, COLLECTION_NAMES.orders);
   if (!orders) return;
-  console.log('orders');
+  console.log('pedidos');
   await dropIndex(orders, 'userId_1');
 
   const result = await orders.updateMany({ userId: { $exists: true } }, [
@@ -104,8 +138,9 @@ async function migrateOrders(db) {
 async function migrate() {
   await mongoose.connect(process.env.MONGO_URI);
   const db = mongoose.connection.db;
-  console.log(`Migrando la base ${mongoose.connection.name} a los campos en español`);
+  console.log(`Migrando la base ${mongoose.connection.name} a colecciones y campos en español`);
 
+  await renameCollections(db);
   await migrateCategories(db);
   await migrateProducts(db);
   await migrateUsers(db);

@@ -9,7 +9,7 @@ const categorySchema = new Schema(
       trim: true,
     },
   },
-  { timestamps: { createdAt: "creadoEn", updatedAt: "actualizadoEn" } },
+  { timestamps: { createdAt: "creadoEn", updatedAt: "actualizadoEn" }, collection: "categorias" },
 );
 
 module.exports = model("Category", categorySchema);
