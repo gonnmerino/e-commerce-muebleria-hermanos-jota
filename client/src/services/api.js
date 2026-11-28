@@ -1,7 +1,14 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
-async function request(endpoint, options) {
-  const res = await fetch(`${API_URL}${endpoint}`, options);
+export const TOKEN_KEY = 'token';
+
+async function request(endpoint, options = {}) {
+  const token = localStorage.getItem(TOKEN_KEY);
+  const headers = token
+    ? { ...options.headers, Authorization: `Bearer ${token}` }
+    : options.headers;
+
+  const res = await fetch(`${API_URL}${endpoint}`, { ...options, headers });
   if (!res.ok) {
     const body = await res.json().catch(() => null);
     throw new Error(body?.error || `Error ${res.status}`);
@@ -35,4 +42,16 @@ export function updateProduct(id, data) {
 
 export function deleteProduct(id) {
   return request(`/productos/${id}`, { method: 'DELETE' });
+}
+
+export function registerUser(data) {
+  return sendJson('/usuarios/registro', 'POST', data);
+}
+
+export function loginUser(credentials) {
+  return sendJson('/usuarios/login', 'POST', credentials);
+}
+
+export function fetchProfile() {
+  return request('/usuarios/perfil');
 }
