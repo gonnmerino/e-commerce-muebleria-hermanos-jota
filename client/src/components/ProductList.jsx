@@ -1,7 +1,7 @@
 import ProductCard from './ProductCard';
 import useProducts from '../hooks/useProducts';
 
-export default function ProductList({ onAddToCart }) {
+export default function ProductList() {
   const { products, loading, error } = useProducts();
 
   if (loading) return <p className="status-message">Cargando productos…</p>;
@@ -13,11 +13,7 @@ export default function ProductList({ onAddToCart }) {
   return (
     <section className="product-grid">
       {products.map((product) => (
-        <ProductCard
-          key={product._id}
-          product={product}
-          onAddToCart={onAddToCart}
-        />
+        <ProductCard key={product._id} product={product} />
       ))}
     </section>
   );

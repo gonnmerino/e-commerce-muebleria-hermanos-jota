@@ -1,7 +1,11 @@
+import { useContext } from 'react';
 import { Link } from 'react-router-dom';
+import { CartContext } from '../context/CartContext';
 import { formatPrice } from '../utils/formatPrice';
 
-export default function ProductCard({ product, onAddToCart }) {
+export default function ProductCard({ product }) {
+  const { addItem } = useContext(CartContext);
+
   return (
     <article className="product-card">
       <div className="product-card-img">
@@ -17,7 +21,7 @@ export default function ProductCard({ product, onAddToCart }) {
           <Link className="btn-secondary" to={`/productos/${product._id}`}>
             Ver detalle
           </Link>
-          <button className="btn-primary" onClick={() => onAddToCart(product)}>
+          <button className="btn-primary" onClick={() => addItem(product)}>
             Agregar
           </button>
         </div>

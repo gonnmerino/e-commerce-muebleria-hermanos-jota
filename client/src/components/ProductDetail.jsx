@@ -1,10 +1,12 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { CartContext } from '../context/CartContext';
 import { fetchProductById } from '../services/api';
 import { formatPrice } from '../utils/formatPrice';
 
-export default function ProductDetail({ onAddToCart }) {
+export default function ProductDetail() {
   const { id } = useParams();
+  const { addItem } = useContext(CartContext);
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -46,7 +48,7 @@ export default function ProductDetail({ onAddToCart }) {
           <h2>{product.nombre}</h2>
           <p className="product-price">{formatPrice(product.precio)}</p>
           <p className="product-description">{product.descripcion}</p>
-          <button className="btn-primary" onClick={() => onAddToCart(product)}>
+          <button className="btn-primary" onClick={() => addItem(product)}>
             Agregar al carrito
           </button>
         </div>

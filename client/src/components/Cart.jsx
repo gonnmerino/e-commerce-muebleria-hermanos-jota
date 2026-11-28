@@ -1,7 +1,11 @@
+import { useContext } from 'react';
 import { Link } from 'react-router-dom';
+import { CartContext } from '../context/CartContext';
 import { formatPrice } from '../utils/formatPrice';
 
-export default function Cart({ items, onUpdateQuantity, onRemove }) {
+export default function Cart() {
+  const { items, updateQuantity, removeItem } = useContext(CartContext);
+
   if (items.length === 0) {
     return (
       <section className="cart-empty">
@@ -31,13 +35,13 @@ export default function Cart({ items, onUpdateQuantity, onRemove }) {
 
           <div className="cart-item-controls">
             <button
-              onClick={() => onUpdateQuantity(item._id, item.quantity - 1)}
+              onClick={() => updateQuantity(item._id, item.quantity - 1)}
             >
               −
             </button>
             <span>{item.quantity}</span>
             <button
-              onClick={() => onUpdateQuantity(item._id, item.quantity + 1)}
+              onClick={() => updateQuantity(item._id, item.quantity + 1)}
             >
               +
             </button>
@@ -46,7 +50,7 @@ export default function Cart({ items, onUpdateQuantity, onRemove }) {
           <span className="cart-item-subtotal">
             {formatPrice(item.precio * item.quantity)}
           </span>
-          <button className="btn-remove" onClick={() => onRemove(item._id)}>
+          <button className="btn-remove" onClick={() => removeItem(item._id)}>
             ✕
           </button>
         </div>
