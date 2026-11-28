@@ -2,52 +2,53 @@ const { model, Schema } = require("mongoose");
 
 const productSchema = new Schema(
   {
-    name: {
+    nombre: {
       type: String,
-      required: [true, "The name is required"],
+      required: [true, "El nombre es obligatorio"],
       trim: true,
     },
-    price: {
+    precio: {
       type: Number,
-      required: [true, "The price is required"],
-      min: [0, "The price cannot be negative"],
+      required: [true, "El precio es obligatorio"],
+      min: [0, "El precio no puede ser negativo"],
     },
-    categoryId: {
+    categoriaId: {
       type: Schema.Types.ObjectId,
       ref: "Category",
     },
-    featured: {
+    destacado: {
       type: Boolean,
       default: false,
     },
-    image: {
-      type: String,
-    },
-    description: {
+    imagenUrl: {
       type: String,
       trim: true,
     },
-    specs: {
+    descripcion: {
+      type: String,
+      trim: true,
+    },
+    especificaciones: {
       material: {
         type: String,
       },
-      dimensions: {
+      dimensiones: {
         type: String,
       },
-      finish: {
+      acabado: {
         type: String,
       },
-      weight: {
+      peso: {
         type: String,
       },
     },
     stock: {
       type: Number,
       default: 0,
-      min: [0, "Stock cannot be negative"],
+      min: [0, "El stock no puede ser negativo"],
     },
   },
-  { timestamps: true },
+  { timestamps: { createdAt: "creadoEn", updatedAt: "actualizadoEn" } },
 );
 
 module.exports = model("Product", productSchema);

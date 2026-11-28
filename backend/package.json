@@ -4,20 +4,22 @@
   "description": "",
   "main": "app.js",
   "scripts": {
-    "test": "node --test tests/contrato.test.js",
+    "test": "node --env-file=.env --test \"tests/*.test.js\"",
     "start": "node app.js",
     "dev": "node --env-file=.env --watch app.js",
-    "seed": "node --env-file=.env seed.js"
+    "seed": "node --env-file=.env seed.js",
+    "admin": "node --env-file=.env scripts/make-admin.js",
+    "migrate": "node --env-file=.env scripts/migrate.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
     "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.11.4"
-  },
-  "devDependencies": {
   }
 }

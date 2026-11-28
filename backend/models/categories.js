@@ -2,14 +2,14 @@ const { model, Schema } = require("mongoose");
 
 const categorySchema = new Schema(
   {
-    name: {
+    nombre: {
       type: String,
-      required: [true, "The name is required"],
+      required: [true, "El nombre es obligatorio"],
       unique: true,
       trim: true,
     },
   },
-  { timestamps: true },
+  { timestamps: { createdAt: "creadoEn", updatedAt: "actualizadoEn" } },
 );
 
 module.exports = model("Category", categorySchema);

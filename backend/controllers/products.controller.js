@@ -1,17 +1,16 @@
 const Product = require("../models/products");
 const Category = require("../models/categories");
+const { isValidId } = require("../utils/validations");
 
-const isValidId = (value) => typeof value === "string" && /^[0-9a-fA-F]{24}$/.test(value);
-
-const categoryExists = async (categoryId) => {
-  if (!isValidId(categoryId)) return false;
-  return (await Category.exists({ _id: categoryId })) !== null;
+const categoryExists = async (categoriaId) => {
+  if (!isValidId(categoriaId)) return false;
+  return (await Category.exists({ _id: categoriaId })) !== null;
 };
 
 const create = async (req, res) => {
-  if (req.body.categoryId !== undefined && req.body.categoryId !== null) {
-    if (!(await categoryExists(req.body.categoryId))) {
-      return res.status(400).json({ error: "The category does not exist" });
+  if (req.body.categoriaId !== undefined && req.body.categoriaId !== null) {
+    if (!(await categoryExists(req.body.categoriaId))) {
+      return res.status(400).json({ error: "La categoría no existe" });
     }
   }
 
@@ -24,29 +23,29 @@ const create = async (req, res) => {
 const getAll = async (req, res) => {
   const filter = {};
 
-  if (req.query.categoryId !== undefined) {
-    if (!isValidId(req.query.categoryId)) {
-      return res.status(400).json({ error: "Invalid category id" });
+  if (req.query.categoriaId !== undefined) {
+    if (!isValidId(req.query.categoriaId)) {
+      return res.status(400).json({ error: "El id de la categoría no es válido" });
     }
-    filter.categoryId = req.query.categoryId;
+    filter.categoriaId = req.query.categoriaId;
   }
 
-  const products = await Product.find(filter).populate("categoryId", "name");
+  const products = await Product.find(filter).populate("categoriaId", "nombre");
   res.status(200).json(products);
 };
 
 const getById = async (req, res) => {
-  const product = await Product.findById(req.params.id).populate("categoryId", "name");
+  const product = await Product.findById(req.params.id).populate("categoriaId", "nombre");
   if (!product) {
-    return res.status(404).json({ message: "Producto no encontrado" });
+    return res.status(404).json({ error: "Producto no encontrado" });
   }
   res.status(200).json(product);
 };
 
 const update = async (req, res) => {
-  if (req.body.categoryId !== undefined && req.body.categoryId !== null) {
-    if (!(await categoryExists(req.body.categoryId))) {
-      return res.status(400).json({ error: "The category does not exist" });
+  if (req.body.categoriaId !== undefined && req.body.categoriaId !== null) {
+    if (!(await categoryExists(req.body.categoriaId))) {
+      return res.status(400).json({ error: "La categoría no existe" });
     }
   }
 
@@ -55,27 +54,26 @@ const update = async (req, res) => {
     runValidators: true,
   });
   if (!product) {
-    return res.status(404).json({ message: "Producto no encontrado para actualizar" });
+    return res.status(404).json({ error: "Producto no encontrado" });
   }
   res.status(200).json(product);
 };
 
-// No se permite "delete" como nombre de declaración de variable. Lo dejo acentado por las dudas.
 const deleteProduct = async (req, res) => {
-  const product = await Product.findByIdAndDelete(req.params.id)
+  const product = await Product.findByIdAndDelete(req.params.id);
   if (!product) {
-    return res.status(404).json({ message: "Producto no encontrado para eliminar" });
+    return res.status(404).json({ error: "Producto no encontrado" });
   }
   res.status(200).json({
-    message: "Producto eliminado correctamente",
-    product
+    mensaje: "Producto eliminado correctamente",
+    producto: product,
   });
-}
+};
 
 module.exports = {
   create,
   getAll,
   getById,
   update,
-  deleteProduct
+  deleteProduct,
 };

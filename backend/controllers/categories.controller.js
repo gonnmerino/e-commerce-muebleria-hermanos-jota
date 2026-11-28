@@ -8,7 +8,7 @@ const create = async (req, res) => {
 };
 
 const getAll = async (req, res) => {
-  const categories = await Category.find().sort({ name: 1 });
+  const categories = await Category.find().sort({ nombre: 1 });
   res.status(200).json(categories);
 };
 

@@ -18,21 +18,21 @@ function sendJson(endpoint, method, data) {
 }
 
 export function fetchProducts() {
-  return request('/products');
+  return request('/productos');
 }
 
 export function fetchProductById(id) {
-  return request(`/products/${id}`);
+  return request(`/productos/${id}`);
 }
 
 export function createProduct(data) {
-  return sendJson('/products', 'POST', data);
+  return sendJson('/productos', 'POST', data);
 }
 
 export function updateProduct(id, data) {
-  return sendJson(`/products/${id}`, 'PUT', data);
+  return sendJson(`/productos/${id}`, 'PUT', data);
 }
 
 export function deleteProduct(id) {
-  return request(`/products/${id}`, { method: 'DELETE' });
+  return request(`/productos/${id}`, { method: 'DELETE' });
 }
