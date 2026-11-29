@@ -15,6 +15,23 @@ En los Sprints 7 y 8 la API incorporó usuarios con autenticación (JWT), roles,
 
 El backend administra el catálogo, las categorías, los usuarios y los pedidos a través de endpoints RESTful con validaciones y manejo centralizado de errores. El frontend en React consume estos servicios de forma asíncrona para ofrecer una experiencia interactiva de navegación y gestión del carrito de compras.
 
+## Arquitectura
+
+```
+Navegador ── React SPA (Vercel)
+   │   fetch + Authorization: Bearer <JWT>
+   ▼
+API REST ── Node.js + Express (Render)  →  /api/...
+   │   Mongoose
+   ▼
+MongoDB Atlas
+```
+
+- **Frontend:** SPA con React Router. El estado global vive en dos contextos (`AuthContext` para la sesión y `CartContext` para el carrito) y todas las llamadas a la API pasan por una única capa, `services/api.js`, que agrega el token a cada pedido y cierra la sesión si el servidor responde 401.
+- **Backend:** cada pedido HTTP pasa por `routes` → middlewares (`authenticate` verifica el JWT y `adminOnly` exige el rol) → `controllers` → `models` (Mongoose). Los errores se resuelven en un único manejador central que responde `{ "error": "mensaje" }`.
+- **Seguridad:** las contraseñas se guardan con bcrypt, la sesión es un JWT firmado con `JWT_SECRET` y la autorización siempre se valida en el servidor: ocultar opciones en la interfaz es solo comodidad.
+- **Compra:** el carrito vive en el frontend. Al finalizar, el cliente envía solo `productoId` y `cantidad`; el servidor toma los precios de la base, descuenta el stock en una transacción y guarda el pedido a nombre del usuario del token.
+
 ## Capturas de pantalla
 
 | Inicio | Panel de administración |
@@ -61,7 +78,8 @@ El backend administra el catálogo, las categorías, los usuarios y los pedidos 
 ## Despliegue
 
 - **Frontend:** [muebleria-hermanos-jota-shop.vercel.app](https://muebleria-hermanos-jota-shop.vercel.app) — desplegado en Vercel con reescrituras configuradas en `client/vercel.json` para que las rutas de React funcionen al refrescar.
-- **Backend:** API desplegada en [Render](https://render.com) — la variable `VITE_API_URL` del cliente apunta a la URL pública de este servicio. En Render hay que cargar `MONGO_URI` y `JWT_SECRET` como variables de entorno (nunca en el código).
+- **Backend:** [e-commerce-muebleria-hermanos-jota-vutq.onrender.com](https://e-commerce-muebleria-hermanos-jota-vutq.onrender.com/api) — API desplegada en Render. La variable `VITE_API_URL` del frontend apunta a `https://e-commerce-muebleria-hermanos-jota-vutq.onrender.com/api`. En Render hay que cargar `MONGO_URI` y `JWT_SECRET` como variables de entorno (nunca en el código). El plan gratuito se "duerme" tras un rato sin uso, así que la primera respuesta puede tardar unos segundos.
+- **Base de datos:** MongoDB Atlas.
 - **Legacy Project:** [muebleria-hermanos-jota-legacy](https://e-commerce-muebleria-hermanos-jota-peach.vercel.app/) — sitio web legacy de los sprint 1, 2, 3 y 4.
 
 ## API

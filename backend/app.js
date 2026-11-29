@@ -33,6 +33,8 @@ app.get('/api', (req, res) => {
       "DELETE /api/productos/:id": "Eliminar un producto específico por su ID (requiere JWT de admin)",
       "GET /api/categorias": "Obtener el listado de categorías",
       "POST /api/categorias": "Crear una categoría (requiere JWT de admin)",
+      "PUT /api/categorias/:id": "Renombrar una categoría (requiere JWT de admin)",
+      "DELETE /api/categorias/:id": "Eliminar una categoría sin productos (requiere JWT de admin)",
       "POST /api/usuarios/registro": "Registrar un usuario nuevo",
       "POST /api/usuarios/login": "Iniciar sesión y obtener un JWT",
       "GET /api/usuarios/perfil": "Obtener el usuario autenticado (requiere JWT)",
