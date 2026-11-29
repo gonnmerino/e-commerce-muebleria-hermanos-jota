@@ -7,6 +7,7 @@ export default function Select({
   placeholder = 'Seleccionar',
   labelledBy,
   ariaLabel,
+  className = '',
 }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -115,7 +116,10 @@ export default function Select({
   };
 
   return (
-    <div ref={rootRef} className={`select${open ? ' is-open' : ''}`}>
+    <div
+      ref={rootRef}
+      className={`select${className ? ` ${className}` : ''}${open ? ' is-open' : ''}`}
+    >
       <button
         type="button"
         role="combobox"

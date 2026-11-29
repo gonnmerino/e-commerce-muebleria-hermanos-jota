@@ -9,6 +9,9 @@ export default function AdminTabs() {
       <NavLink className="chip" to="/admin/categorias">
         Categorías
       </NavLink>
+      <NavLink className="chip" to="/admin/pedidos">
+        Pedidos
+      </NavLink>
     </nav>
   );
 }

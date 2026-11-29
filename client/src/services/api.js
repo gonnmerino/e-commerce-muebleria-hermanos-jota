@@ -90,3 +90,11 @@ export function createOrder(items) {
 export function fetchMyOrders() {
   return request('/pedidos');
 }
+
+export function fetchAllOrders() {
+  return request('/pedidos/todos');
+}
+
+export function updateOrderStatus(id, estado) {
+  return sendJson(`/pedidos/${id}/estado`, 'PUT', { estado });
+}

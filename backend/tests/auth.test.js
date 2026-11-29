@@ -153,6 +153,48 @@ test('GET /pedidos y /pedidos/:id devuelven solo los pedidos del usuario autenti
   assert.equal(foreignList.data.length, 0);
 });
 
+test('GET /pedidos/todos → 401 sin token y 403 a un cliente', async () => {
+  assert.equal((await request('GET', '/pedidos/todos')).status, 401);
+  assert.equal((await request('GET', '/pedidos/todos', undefined, token)).status, 403);
+});
+
+test('GET /pedidos/todos → el admin ve los pedidos de todos con nombre y email del cliente', async () => {
+  const { status, data } = await request('GET', '/pedidos/todos', undefined, admin.token);
+  assert.equal(status, 200);
+
+  const mine = data.filter((order) => order.usuarioId?.email === user.email);
+  assert.equal(mine.length, 2);
+  assert.equal(mine[0].usuarioId.nombre, user.nombre);
+  assert.equal(mine[0].usuarioId.contrasena, undefined);
+  assert.ok(mine[0].items.length > 0 && typeof mine[0].total === 'number');
+
+  const pending = await request('GET', '/pedidos/todos?estado=pendiente', undefined, admin.token);
+  assert.equal(pending.status, 200);
+  assert.ok(pending.data.every((order) => order.estado === 'pendiente'));
+
+  assert.equal((await request('GET', '/pedidos/todos?estado=inventado', undefined, admin.token)).status, 400);
+});
+
+test('PUT /pedidos/:id/estado → solo el admin; estado inválido → 400; inexistente → 404', async () => {
+  const { data } = await request('GET', '/pedidos', undefined, token);
+  const id = data[0]._id;
+
+  assert.equal((await request('PUT', `/pedidos/${id}/estado`, { estado: 'pagado' })).status, 401);
+  assert.equal((await request('PUT', `/pedidos/${id}/estado`, { estado: 'pagado' }, token)).status, 403);
+
+  const updated = await request('PUT', `/pedidos/${id}/estado`, { estado: 'enviado' }, admin.token);
+  assert.equal(updated.status, 200);
+  assert.equal(updated.data.estado, 'enviado');
+  assert.equal(updated.data.usuarioId.email, user.email);
+
+  const mine = await request('GET', `/pedidos/${id}`, undefined, token);
+  assert.equal(mine.data.estado, 'enviado');
+
+  assert.equal((await request('PUT', `/pedidos/${id}/estado`, { estado: 'inventado' }, admin.token)).status, 400);
+  assert.equal((await request('PUT', `/pedidos/${id}/estado`, {}, admin.token)).status, 400);
+  assert.equal((await request('PUT', '/pedidos/6712f0a1c3e9a1b2c3d4e5f6/estado', { estado: 'pagado' }, admin.token)).status, 404);
+});
+
 test('limpieza del producto de prueba', async () => {
   const { status } = await request('DELETE', `/productos/${product._id}`, undefined, admin.token);
   assert.equal(status, 200);

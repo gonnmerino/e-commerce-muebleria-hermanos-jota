@@ -7,11 +7,19 @@ En los Sprints 7 y 8 la API incorporó usuarios con autenticación (JWT), roles,
 ## Integrantes
 
 - Styezen, Danilo Juan Gabriel
+- Alonso Chaves Santino Esteban
+- Giménez Lucas Nicolás
 - Gonzalo Ezequiel Meriño
 
 ## Descripción
 
 El backend administra el catálogo, las categorías, los usuarios y los pedidos a través de endpoints RESTful con validaciones y manejo centralizado de errores. El frontend en React consume estos servicios de forma asíncrona para ofrecer una experiencia interactiva de navegación y gestión del carrito de compras.
+
+## Capturas de pantalla
+
+| Inicio | Panel de administración |
+| --- | --- |
+| ![Inicio](docs/capturas/inicio.jpg) | ![Panel de administración: pedidos](docs/capturas/admin-pedidos.jpg) |
 
 ## Estado del proyecto
 
@@ -37,7 +45,7 @@ El backend administra el catálogo, las categorías, los usuarios y los pedidos 
   - Carrito persistente en `localStorage`: al cargar se sincroniza con el catálogo (actualiza precios y descarta productos que ya no existen) y se vacía al cerrar sesión o al completar un pedido.
   - "Finalizar compra" solo funciona con sesión iniciada; si no la hay, redirige a `/login` y vuelve al carrito. El pedido se envía con el JWT y el servidor lo asocia al usuario.
   - Rutas protegidas: `ProtectedRoute` (`/perfil`, `/mis-pedidos`), `AdminRoute` (`/admin/*`) y `GuestRoute` (`/login` y `/registro` redirigen si ya hay sesión). La interfaz oculta opciones según el rol, pero la autorización real la aplica siempre el backend.
-  - Panel de administración: alta, edición y baja de productos (con opción de marcarlos como destacados del inicio) y de categorías.
+  - Panel de administración: alta, edición y baja de productos (con opción de marcarlos como destacados del inicio) y de categorías, y listado de pedidos de todos los clientes (nombre, email, productos, total y estado) con filtro por estado, búsqueda y cambio de estado.
   - Formulario de contacto, menú responsive y diseño Mobile-First.
 
 ## Tecnologías
@@ -80,6 +88,8 @@ Todas las rutas cuelgan de `/api`. Los cuerpos se envían y reciben en JSON (`Co
 | POST | `/api/pedidos` | Autenticado | Crear un pedido a nombre del usuario |
 | GET | `/api/pedidos` | Autenticado | Pedidos del usuario, del más reciente al más antiguo |
 | GET | `/api/pedidos/:id` | Autenticado | Un pedido del usuario |
+| GET | `/api/pedidos/todos` | Admin | Pedidos de todos los usuarios, con el nombre y el email del cliente. Admite `?estado=` |
+| PUT | `/api/pedidos/:id/estado` | Admin | Cambiar el estado de un pedido |
 
 **Autenticado** significa enviar el header `Authorization: Bearer <token>`. **Admin** es un usuario autenticado con `rol: "admin"`.
 
@@ -157,6 +167,7 @@ Los errores siempre tienen la forma `{ "error": "mensaje en español" }`.
 | Ver productos y categorías | Sí | Sí | Sí |
 | Registrarse e iniciar sesión | Sí | Sí | Sí |
 | Ver su perfil, crear pedidos y ver los propios | No | Sí | Sí |
+| Ver los pedidos de todos los clientes y cambiar su estado | No | No | Sí |
 | Crear, editar y borrar productos | No | No | Sí |
 | Crear, renombrar y borrar categorías | No | No | Sí |
 
@@ -177,6 +188,7 @@ Nadie puede volverse admin desde la API. Se promueve a un usuario ya registrado 
 | `/admin` | Admin | Administrar productos |
 | `/admin/crear-producto` y `/admin/editar-producto/:id` | Admin | Alta y edición de productos |
 | `/admin/categorias` | Admin | Alta, edición y baja de categorías |
+| `/admin/pedidos` | Admin | Pedidos de todos los clientes: quién compró, qué, cuánto y su estado |
 
 ## Variables de entorno
 
@@ -288,6 +300,9 @@ muebleria-jota/                        # Web: https://muebleria-hermanos-jota-sh
 │   ├── index.html
 │   ├── vercel.json                    # Reescrituras para las rutas de React
 │   └── package.json
+│
+├── docs/
+│   └── capturas/                      # Capturas de pantalla usadas en este README
 │
 ├── legacy/                    # Estructura cliente original HTML/JS (Sprints 1 y 2)
 │   │                          # Web Legacy: https://e-commerce-muebleria-hermanos-jota-peach.vercel.app

@@ -38,7 +38,9 @@ app.get('/api', (req, res) => {
       "GET /api/usuarios/perfil": "Obtener el usuario autenticado (requiere JWT)",
       "POST /api/pedidos": "Crear un pedido a nombre del usuario autenticado (requiere JWT)",
       "GET /api/pedidos": "Listar los pedidos del usuario autenticado (requiere JWT)",
-      "GET /api/pedidos/:id": "Obtener un pedido del usuario autenticado (requiere JWT)"
+      "GET /api/pedidos/:id": "Obtener un pedido del usuario autenticado (requiere JWT)",
+      "GET /api/pedidos/todos": "Listar los pedidos de todos los usuarios, con nombre y email del cliente. Admite ?estado= (requiere JWT de admin)",
+      "PUT /api/pedidos/:id/estado": "Cambiar el estado de un pedido (requiere JWT de admin)"
     }
   })
 });

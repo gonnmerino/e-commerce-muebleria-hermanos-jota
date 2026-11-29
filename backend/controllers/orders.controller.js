@@ -70,8 +70,45 @@ const getById = async (req, res) => {
   res.status(200).json(order);
 };
 
+const ESTADOS = Order.schema.path("estado").enumValues;
+
+const getAll = async (req, res) => {
+  const filter = {};
+
+  if (req.query.estado !== undefined) {
+    if (!ESTADOS.includes(req.query.estado)) {
+      return res.status(400).json({ error: "El estado del pedido no es válido" });
+    }
+    filter.estado = req.query.estado;
+  }
+
+  const orders = await Order.find(filter)
+    .sort({ creadoEn: -1 })
+    .populate("usuarioId", "nombre email");
+  res.status(200).json(orders);
+};
+
+const updateStatus = async (req, res) => {
+  if (!ESTADOS.includes(req.body.estado)) {
+    return res.status(400).json({ error: "El estado del pedido no es válido" });
+  }
+
+  const order = await Order.findByIdAndUpdate(
+    req.params.id,
+    { estado: req.body.estado },
+    { returnDocument: "after", runValidators: true },
+  ).populate("usuarioId", "nombre email");
+
+  if (!order) {
+    return res.status(404).json({ error: "Pedido no encontrado" });
+  }
+  res.status(200).json(order);
+};
+
 module.exports = {
   create,
   getMyOrders,
   getById,
+  getAll,
+  updateStatus,
 };

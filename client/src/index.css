@@ -1458,6 +1458,45 @@ textarea.field-input {
   color: #8a3629;
 }
 
+.order-list-admin {
+  max-width: 960px;
+}
+
+.order-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.order-meta strong {
+  color: var(--ink);
+}
+
+.order-customer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+  margin-bottom: var(--s-4);
+  font-size: var(--text-sm);
+}
+
+.order-customer a {
+  color: var(--ink-soft);
+  text-underline-offset: 3px;
+}
+
+.order-items small {
+  color: var(--muted);
+}
+
+.select-sm {
+  min-width: 10.5rem;
+}
+
+.select-sm .select-trigger {
+  padding: var(--s-2) var(--s-4);
+  font-size: var(--text-sm);
+}
+
 .order-items {
   display: flex;
   flex-direction: column;

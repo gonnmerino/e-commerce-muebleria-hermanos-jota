@@ -17,6 +17,7 @@ import Profile from './pages/Profile';
 import Orders from './pages/Orders';
 import Admin from './pages/Admin';
 import AdminCategories from './pages/AdminCategories';
+import AdminOrders from './pages/AdminOrders';
 import ProductFormPage from './pages/ProductFormPage';
 
 export default function App() {
@@ -60,6 +61,7 @@ export default function App() {
           <Route element={<AdminRoute />}>
             <Route path="/admin" element={<Admin />} />
             <Route path="/admin/categorias" element={<AdminCategories />} />
+            <Route path="/admin/pedidos" element={<AdminOrders />} />
             <Route
               path="/admin/crear-producto"
               element={<ProductFormPage />}
