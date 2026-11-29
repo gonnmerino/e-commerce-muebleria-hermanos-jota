@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
+import AdminTabs from '../components/AdminTabs';
 import useProducts from '../hooks/useProducts';
 import { deleteProduct } from '../services/api';
 import { formatPrice } from '../utils/formatPrice';
+import { isCutout } from '../utils/images';
+import ProductImage from '../components/ProductImage';
 
 export default function Admin() {
   const { products, setProducts, loading, error } = useProducts();
@@ -23,33 +26,58 @@ export default function Admin() {
 
   return (
     <section className="admin">
-      <h2>Administrar productos</h2>
-      <Link className="btn-primary" to="/admin/crear-producto">
-        Crear producto
-      </Link>
-
-      {products.map((product) => (
-        <div key={product._id} className="cart-item">
-          <div className="cart-item-info">
-            <h4>{product.nombre}</h4>
-            <span className="product-category">
-              {formatPrice(product.precio)}
-            </span>
-          </div>
-          <Link
-            className="btn-secondary"
-            to={`/admin/editar-producto/${product._id}`}
-          >
-            Editar
-          </Link>
-          <button
-            className="btn-remove"
-            onClick={() => handleDelete(product._id)}
-          >
-            Eliminar
-          </button>
+      <header className="page-head page-head-row">
+        <div>
+          <h1 className="display">Administrar productos</h1>
         </div>
-      ))}
+        <Link className="btn-dark" to="/admin/crear-producto">
+          Crear producto
+        </Link>
+      </header>
+
+      <AdminTabs />
+
+      {products.length === 0 ? (
+        <p className="status-message">Todavía no hay productos.</p>
+      ) : (
+        <div className="admin-list">
+          {products.map((product) => (
+            <article key={product._id} className="admin-row">
+              <div
+                className={`admin-row-media${isCutout(product.imagenUrl) ? ' is-cutout' : ''}`}
+              >
+                <ProductImage src={product.imagenUrl} loading="lazy" />
+              </div>
+              <div className="admin-row-info">
+                <h3>{product.nombre}</h3>
+                <span className="product-category">
+                  {product.categoriaId?.nombre}
+                </span>
+                {product.destacado && <span className="tag">Destacado</span>}
+              </div>
+              <span className="admin-row-price">
+                {formatPrice(product.precio)}
+              </span>
+              <span className="admin-row-stock">Stock: {product.stock ?? 0}</span>
+              <div className="admin-row-actions">
+                <Link
+                  className="btn-outline btn-sm"
+                  to={`/admin/editar-producto/${product._id}`}
+                >
+                  Editar
+                </Link>
+                <button
+                  className="btn-danger btn-sm"
+                  type="button"
+                  onClick={() => handleDelete(product._id)}
+                >
+                  Eliminar
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

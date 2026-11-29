@@ -1,61 +1,78 @@
 import { useState, useContext } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import useForm from '../hooks/useForm';
 import { AuthContext } from '../context/AuthContext';
+import { IMAGES, unsplash } from '../utils/images';
 
 const INITIAL_STATE = { email: '', contrasena: '' };
 
 export default function Login() {
   const { login } = useContext(AuthContext);
-  const navigate = useNavigate();
   const { form, handleChange } = useForm(INITIAL_STATE);
   const [error, setError] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitting(true);
+    setError(null);
 
     try {
       await login(form.email, form.contrasena);
-      navigate('/');
     } catch (err) {
       setError(err.message);
+      setSubmitting(false);
     }
   };
 
   return (
-    <section className="contact">
-      <h2>Iniciar sesión</h2>
-      <form className="contact-form" onSubmit={handleSubmit}>
-        <label>
-          Email
-          <input
-            type="email"
-            name="email"
-            value={form.email}
-            onChange={handleChange}
-            required
-          />
-        </label>
-        <label>
-          Contraseña
-          <input
-            type="password"
-            name="contrasena"
-            value={form.contrasena}
-            onChange={handleChange}
-            required
-          />
-        </label>
+    <section className="split">
+      <div className="split-media">
+        <img src={unsplash(IMAGES.auth, 1200)} alt="" />
+      </div>
 
-        {error && <p className="status-message error">{error}</p>}
+      <div className="split-body">
+        <div className="form-card">
+          <h1 className="display">Iniciar sesión</h1>
+          <form className="form" onSubmit={handleSubmit}>
+            <label className="field">
+              Email
+              <input
+                className="field-input"
+                type="email"
+                name="email"
+                placeholder="nombre@email.com"
+                autoComplete="email"
+                value={form.email}
+                onChange={handleChange}
+                required
+              />
+            </label>
+            <label className="field">
+              Contraseña
+              <input
+                className="field-input"
+                type="password"
+                name="contrasena"
+                placeholder="Tu contraseña"
+                autoComplete="current-password"
+                value={form.contrasena}
+                onChange={handleChange}
+                required
+              />
+            </label>
 
-        <button type="submit" className="btn-primary">
-          Ingresar
-        </button>
-      </form>
-      <p className="status-message">
-        ¿No tenés cuenta? <Link to="/registro">Registrate</Link>
-      </p>
+            {error && <p className="form-error">{error}</p>}
+
+            <button type="submit" className="btn-dark" disabled={submitting}>
+              {submitting ? 'Ingresando…' : 'Ingresar'}
+            </button>
+          </form>
+          <p className="form-alt">
+            ¿No tenés cuenta? <Link to="/registro">Registrate</Link>
+          </p>
+        </div>
+      </div>
     </section>
   );
 }

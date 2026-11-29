@@ -20,11 +20,15 @@ test('crear, editar o borrar sin token → 401; con un cliente → 403', async (
   assert.equal((await sendRequest('PUT', `/productos/${NONEXISTENT_ID}`, product)).status, 401);
   assert.equal((await sendRequest('DELETE', `/productos/${NONEXISTENT_ID}`)).status, 401);
   assert.equal((await sendRequest('POST', '/categorias', { nombre: 'Sin permiso' })).status, 401);
+  assert.equal((await sendRequest('PUT', `/categorias/${NONEXISTENT_ID}`, { nombre: 'X' })).status, 401);
+  assert.equal((await sendRequest('DELETE', `/categorias/${NONEXISTENT_ID}`)).status, 401);
 
   assert.equal((await sendRequest('POST', '/productos', product, customer.token)).status, 403);
   assert.equal((await sendRequest('PUT', `/productos/${NONEXISTENT_ID}`, product, customer.token)).status, 403);
   assert.equal((await sendRequest('DELETE', `/productos/${NONEXISTENT_ID}`, undefined, customer.token)).status, 403);
   assert.equal((await sendRequest('POST', '/categorias', { nombre: 'Sin permiso' }, customer.token)).status, 403);
+  assert.equal((await sendRequest('PUT', `/categorias/${NONEXISTENT_ID}`, { nombre: 'X' }, customer.token)).status, 403);
+  assert.equal((await sendRequest('DELETE', `/categorias/${NONEXISTENT_ID}`, undefined, customer.token)).status, 403);
 });
 
 test('GET /productos y /categorias son públicos', async () => {
@@ -52,6 +56,47 @@ test('POST /categorias → 201; repetida → 409; sin nombre → 400', async () 
   const empty = await request('POST', '/categorias', {});
   assert.equal(empty.status, 400);
   assert.ok(empty.data.error, 'responde { error }');
+});
+
+test('PUT /categorias/:id → renombra; repetida → 409; vacía → 400; inexistente → 404', async () => {
+  const nombre = `Test ${Date.now()}`;
+  const other = await request('POST', '/categorias', { nombre: `${nombre} otra` });
+  const created = await request('POST', '/categorias', { nombre });
+
+  const renamed = await request('PUT', `/categorias/${created.data._id}`, { nombre: `${nombre} editada` });
+  assert.equal(renamed.status, 200);
+  assert.equal(renamed.data.nombre, `${nombre} editada`);
+
+  const repeated = await request('PUT', `/categorias/${created.data._id}`, { nombre: other.data.nombre });
+  assert.equal(repeated.status, 409);
+  assert.ok(repeated.data.error, 'responde { error }');
+
+  const empty = await request('PUT', `/categorias/${created.data._id}`, { nombre: '   ' });
+  assert.equal(empty.status, 400);
+
+  assert.equal((await request('PUT', `/categorias/${NONEXISTENT_ID}`, { nombre: 'Nueva' })).status, 404);
+  assert.equal((await request('PUT', '/categorias/no-es-un-id', { nombre: 'Nueva' })).status, 400);
+
+  await request('DELETE', `/categorias/${created.data._id}`);
+  await request('DELETE', `/categorias/${other.data._id}`);
+});
+
+test('DELETE /categorias/:id → 200 si está vacía; 409 si tiene productos; 404 si no existe', async () => {
+  const empty = await request('POST', '/categorias', { nombre: `Test ${Date.now()} vacía` });
+  const deleted = await request('DELETE', `/categorias/${empty.data._id}`);
+  assert.equal(deleted.status, 200);
+  assert.ok(deleted.data.mensaje, 'responde { mensaje }');
+  assert.equal((await request('DELETE', `/categorias/${empty.data._id}`)).status, 404);
+
+  const used = await request('POST', '/categorias', { nombre: `Test ${Date.now()} con productos` });
+  const product = await request('POST', '/productos', { nombre: 'En categoría', precio: 1, categoriaId: used.data._id });
+  const blocked = await request('DELETE', `/categorias/${used.data._id}`);
+  assert.equal(blocked.status, 409);
+  assert.ok(blocked.data.error, 'responde { error }');
+
+  await request('DELETE', `/productos/${product.data._id}`);
+  assert.equal((await request('DELETE', `/categorias/${used.data._id}`)).status, 200);
+  assert.equal((await request('DELETE', '/categorias/no-es-un-id')).status, 400);
 });
 
 test('GET /productos → cada producto trae su categoría con nombre (populate)', async () => {

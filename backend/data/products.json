@@ -1,47 +1,112 @@
 [
   {
-    "nombre": "Silla Comedor Jota",
-    "precio": 18500,
-    "categoria": "Sillas",
-    "destacado": false,
-    "imagenUrl": "https://images.unsplash.com/photo-1612372606404-0ab33e7187ee?q=80&w=378&auto=format&fit=crop&w=600&q=80",
-    "descripcion": "Silla de madera maciza con acabado natural.",
-    "especificaciones": {
-      "material": "Madera maciza",
-      "dimensiones": "",
-      "acabado": "Natural",
-      "peso": ""
-    },
-    "stock": 10
+    "nombre": "Sofá Patagonia",
+    "precio": 890000,
+    "categoria": "Sillones",
+    "destacado": true,
+    "imagenUrl": "/productos/sofa-patagonia.webp",
+    "descripcion": "Sofá de tres cuerpos en tono salvia, con patas de madera y una silueta serena. Pensado para las tardes largas y las charlas que se alargan.",
+    "especificaciones": { "material": "Madera maciza certificada FSC", "dimensiones": "", "acabado": "Aceite de lino", "peso": "" },
+    "stock": 6
   },
   {
-    "nombre": "Mesa de Centro Escandinava",
-    "precio": 45000,
-    "categoria": "Mesas",
+    "nombre": "Butaca Mendoza",
+    "precio": 260000,
+    "categoria": "Sillones",
+    "destacado": true,
+    "imagenUrl": "/productos/butaca-mendoza.webp",
+    "descripcion": "Butaca con tapizado en terciopelo rosa polvoriento y brazos de madera. Un rincón de lectura que invita a quedarse.",
+    "especificaciones": { "material": "Madera maciza certificada FSC", "dimensiones": "", "acabado": "Cera de abejas", "peso": "" },
+    "stock": 8
+  },
+  {
+    "nombre": "Sillón Copacabana",
+    "precio": 480000,
+    "categoria": "Sillones",
     "destacado": false,
-    "imagenUrl": "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=600&q=80",
-    "descripcion": "Mesa ratona con patas de roble.",
-    "especificaciones": {
-      "material": "Roble",
-      "dimensiones": "",
-      "acabado": "",
-      "peso": ""
-    },
+    "imagenUrl": "/productos/sillon-copacabana.webp",
+    "descripcion": "Sillón de cuero color caramelo con estructura de madera a la vista. Envejece con gracia y gana carácter con el uso.",
+    "especificaciones": { "material": "Madera maciza certificada FSC y cuero", "dimensiones": "", "acabado": "Cera de abejas", "peso": "" },
     "stock": 5
   },
   {
-    "nombre": "Sillón 3 Cuerpos Premium",
-    "precio": 120000,
-    "categoria": "Sillones",
+    "nombre": "Mesa Comedor Pampa",
+    "precio": 540000,
+    "categoria": "Mesas",
+    "destacado": false,
+    "imagenUrl": "/productos/mesa-comedor-pampa.webp",
+    "descripcion": "Mesa de comedor de tapa generosa y patas en V. Hecha para compartir el almuerzo del domingo durante décadas.",
+    "especificaciones": { "material": "Madera maciza certificada FSC", "dimensiones": "", "acabado": "Aceite de lino", "peso": "" },
+    "stock": 4
+  },
+  {
+    "nombre": "Mesa de Centro Araucaria",
+    "precio": 290000,
+    "categoria": "Mesas",
     "destacado": true,
-    "imagenUrl": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80",
-    "descripcion": "Sillón tapizado en pana con almohadones de alta densidad.",
-    "especificaciones": {
-      "material": "Pana",
-      "dimensiones": "",
-      "acabado": "",
-      "peso": ""
-    },
-    "stock": 3
+    "imagenUrl": "/productos/mesa-de-centro-araucaria.webp",
+    "descripcion": "Mesa ratona con base de madera esculpida y tapa de vidrio. Una pieza escultórica que honra el diseño de mediados de siglo.",
+    "especificaciones": { "material": "Madera maciza certificada FSC y vidrio", "dimensiones": "", "acabado": "Cera de abejas", "peso": "" },
+    "stock": 7
+  },
+  {
+    "nombre": "Mesa de Noche Aconcagua",
+    "precio": 150000,
+    "categoria": "Mesas",
+    "destacado": false,
+    "imagenUrl": "/productos/mesa-de-noche-aconcagua.webp",
+    "descripcion": "Mesa de noche suspendida con cajón y estante abierto. Lo justo para el libro, la lámpara y el cierre del día.",
+    "especificaciones": { "material": "Madera maciza certificada FSC", "dimensiones": "", "acabado": "Aceite de lino", "peso": "" },
+    "stock": 12
+  },
+  {
+    "nombre": "Sillas Córdoba",
+    "precio": 180000,
+    "categoria": "Sillas",
+    "destacado": true,
+    "imagenUrl": "/productos/sillas-cordoba.webp",
+    "descripcion": "Par de sillas con respaldo de varillas y asiento tapizado en verde salvia. Livianas, firmes y hechas para el uso diario.",
+    "especificaciones": { "material": "Madera maciza certificada FSC", "dimensiones": "", "acabado": "Aceite de lino", "peso": "" },
+    "stock": 10
+  },
+  {
+    "nombre": "Silla de Trabajo Belgrano",
+    "precio": 210000,
+    "categoria": "Sillas",
+    "destacado": false,
+    "imagenUrl": "/productos/silla-de-trabajo-belgrano.webp",
+    "descripcion": "Silla de trabajo con respaldo de malla, brazos regulables y base de madera. Cuida la espalda sin renunciar a la calidez.",
+    "especificaciones": { "material": "Madera maciza certificada FSC y malla", "dimensiones": "", "acabado": "Aceite de lino", "peso": "" },
+    "stock": 9
+  },
+  {
+    "nombre": "Escritorio Costa",
+    "precio": 380000,
+    "categoria": "Escritorios",
+    "destacado": false,
+    "imagenUrl": "/productos/escritorio-costa.webp",
+    "descripcion": "Escritorio de patas inclinadas con cajones y tapa con inserto de cuero. Un espacio de trabajo sereno y con historia.",
+    "especificaciones": { "material": "Madera maciza certificada FSC", "dimensiones": "", "acabado": "Cera de abejas", "peso": "" },
+    "stock": 5
+  },
+  {
+    "nombre": "Aparador Uspallata",
+    "precio": 420000,
+    "categoria": "Almacenamiento",
+    "destacado": false,
+    "imagenUrl": "/productos/aparador-uspallata.webp",
+    "descripcion": "Aparador de líneas bajas con puertas corredizas y frente de caña natural. Guarda con calma y se luce sin proponérselo.",
+    "especificaciones": { "material": "Madera maciza certificada FSC y caña natural", "dimensiones": "", "acabado": "Cera de abejas", "peso": "" },
+    "stock": 5
+  },
+  {
+    "nombre": "Biblioteca Recoleta",
+    "precio": 360000,
+    "categoria": "Almacenamiento",
+    "destacado": false,
+    "imagenUrl": "/productos/biblioteca-recoleta.webp",
+    "descripcion": "Biblioteca abierta de estantes amplios y herrajes en latón. Para los libros que se releen y los objetos que cuentan algo.",
+    "especificaciones": { "material": "Madera maciza certificada FSC y latón", "dimensiones": "", "acabado": "Aceite de lino", "peso": "" },
+    "stock": 4
   }
 ]

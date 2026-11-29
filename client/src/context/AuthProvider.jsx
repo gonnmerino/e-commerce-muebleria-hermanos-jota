@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { AuthContext } from './AuthContext';
 import {
   TOKEN_KEY,
+  AUTH_EXPIRED_EVENT,
   fetchProfile,
   loginUser,
   registerUser,
@@ -18,8 +19,14 @@ export default function AuthProvider({ children }) {
 
     fetchProfile()
       .then(setCurrentUser)
-      .catch(() => localStorage.removeItem(TOKEN_KEY))
+      .catch(() => {})
       .finally(() => setLoading(false));
+  }, []);
+
+  useEffect(() => {
+    const handleExpired = () => setCurrentUser(null);
+    window.addEventListener(AUTH_EXPIRED_EVENT, handleExpired);
+    return () => window.removeEventListener(AUTH_EXPIRED_EVENT, handleExpired);
   }, []);
 
   const login = async (email, contrasena) => {
@@ -30,7 +37,13 @@ export default function AuthProvider({ children }) {
 
   const register = async (data) => {
     await registerUser(data);
-    await login(data.email, data.contrasena);
+    try {
+      await login(data.email, data.contrasena);
+    } catch {
+      throw new Error(
+        'La cuenta se creó, pero no se pudo iniciar sesión. Ingresá desde "Iniciar sesión".',
+      );
+    }
   };
 
   const logout = () => {
